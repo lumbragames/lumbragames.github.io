@@ -458,6 +458,86 @@
             ".validate": false
           }
         }
+      },
+      "dpi": {
+        ".indexOn": [
+          "t",
+          "dl"
+        ],
+        "$id": {
+          ".write": "auth != null && (auth.provider === 'anonymous' || auth.provider === 'google' || auth.provider === 'google.com') && (!data.exists() ? newData.child('u').val() === auth.uid : (data.child('u').val() === auth.uid && !newData.exists()))",
+          ".validate": "newData.hasChildren(['n','a','u','t'])",
+          "n": {
+            ".validate": "newData.isString() && newData.val().length >= 2 && newData.val().length <= 40"
+          },
+          "a": {
+            ".validate": "newData.isString() && newData.val().length <= 20"
+          },
+          "u": {
+            ".validate": "newData.isString() && newData.val().length <= 40"
+          },
+          "ds": {
+            ".validate": "newData.isString() && newData.val().length <= 200"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "v": {
+            ".validate": "newData.isString() && newData.val().length <= 10"
+          },
+          "nc": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+          },
+          "ncl": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 5000"
+          },
+          "np": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 50000"
+          },
+          "sz": {
+            ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 9000000"
+          },
+          "dl": {
+            ".write": "auth != null && (auth.provider === 'anonymous' || auth.provider === 'google' || auth.provider === 'google.com')",
+            ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+          },
+          "tag": {
+            ".validate": "auth.uid === 'ADMIN_UID' && newData.isString() && newData.val().length <= 12"
+          },
+          "$o": {
+            ".validate": false
+          }
+        }
+      },
+      "dpd": {
+        "$id": {
+          ".write": "auth != null && (auth.provider === 'anonymous' || auth.provider === 'google' || auth.provider === 'google.com') && (!data.exists() ? root.child('pr/dpi/'+$id+'/u').val() === auth.uid : (data.child('u').val() === auth.uid && !newData.exists()))",
+          ".validate": "newData.hasChildren(['u','d'])",
+          "u": {
+            ".validate": "newData.val() === auth.uid"
+          },
+          "d": {
+            ".validate": "newData.isString() && newData.val().length <= 9000000"
+          },
+          "$o": {
+            ".validate": false
+          }
+        }
+      },
+      "how": {
+        "$u": {
+          ".write": "auth != null && (auth.provider === 'anonymous' || auth.provider === 'google' || auth.provider === 'google.com') && auth.uid === $u",
+          ".validate": "newData.hasChildren(['o','t'])",
+          "o": {
+            ".validate": "newData.isString() && newData.val().length <= 12"
+          },
+          "t": {
+            ".validate": "newData.isNumber() && newData.val() <= now"
+          },
+          "$o": {
+            ".validate": false
+          }
+        }
       }
     },
     "bk": {
@@ -466,6 +546,13 @@
           ".read": "auth != null && auth.uid === $uid",
           ".write": "auth != null && auth.uid === $uid"
         }
+      }
+    },
+    "rc": {
+      "$h": {
+        ".read": "auth != null",
+        ".write": "auth != null && (auth.provider === 'anonymous' || auth.provider === 'google' || auth.provider === 'google.com') && !data.exists() && newData.val() === auth.uid",
+        ".validate": "$h.length === 28 && newData.isString()"
       }
     }
   }
